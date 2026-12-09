@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>登录 · 表情包小抽屉</title>
+<style>
+  :root {
+    --bg: #f7f4f1; --card: #fffdfb; --ink: #3d3530; --muted: #8b7f77; --line: #e7ddd5;
+    --accent: #b5705a; --accent-soft: #f3e3db; --danger: #b2483d;
+    --shadow: 0 10px 34px rgba(80, 55, 40, .10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1f1b19; --card: #2a2522; --ink: #eee6e0; --muted: #a8998f; --line: #3d3531;
+            --accent: #e09a80; --accent-soft: #3f2e28; --danger: #e8786c;
+            --shadow: 0 10px 34px rgba(0, 0, 0, .35); }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); display: grid; place-items: center; padding: 24px;
+    font: 15px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background-image: radial-gradient(circle at 18% 12%, rgba(181, 112, 90, .10), transparent 42%),
+                      radial-gradient(circle at 82% 88%, rgba(181, 112, 90, .07), transparent 46%);
+  }
+  .card {
+    width: 100%; max-width: 340px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 20px; padding: 30px 26px 26px; box-shadow: var(--shadow);
+  }
+  .mark { width: 34px; height: 34px; border-radius: 11px; background: var(--accent-soft); display: grid; place-items: center; margin-bottom: 18px; }
+  .mark svg { width: 18px; height: 18px; }
+  h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: .01em; }
+  .sub { margin: 6px 0 22px; color: var(--muted); font-size: 13px; }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 7px; letter-spacing: .02em; }
+  input[type=password] {
+    width: 100%; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line);
+    border-radius: 11px; padding: 11px 13px; letter-spacing: .06em;
+  }
+  input[type=password]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  button {
+    width: 100%; margin-top: 16px; font: inherit; border: 0; border-radius: 11px; padding: 11px 16px;
+    cursor: pointer; background: var(--accent); color: #fff; font-weight: 500;
+  }
+  button:active { transform: translateY(1px); }
+  .error { min-height: 1.4em; margin: 12px 0 0; font-size: 13px; color: var(--danger); }
+  .foot { margin: 22px 0 0; font-size: 11px; color: var(--muted); text-align: center; letter-spacing: .02em; }
+</style>
+</head>
+<body>
+  <form class="card" method="post" action="/login" autocomplete="off">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#b5705a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="10" width="16" height="10" rx="3"></rect>
+        <path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path>
+        <circle cx="12" cy="15" r="1.4" fill="#b5705a" stroke="none"></circle>
+      </svg>
+    </div>
+    <h1>表情包小抽屉</h1>
+    <p class="sub">这是私人的抽屉，输入密码才能进去。</p>
+    <label for="password">访问密码</label>
+    <input id="password" name="password" type="password" required autofocus autocomplete="current-password" enterkeyhint="go">
+    <input type="hidden" name="next" value="{{NEXT}}">
+    <button type="submit">进去</button>
+    <p class="error">{{ERROR}}</p>
+    <p class="foot">只给自己人用 · 别把密码发在群里</p>
+  </form>
+</body>
+</html>

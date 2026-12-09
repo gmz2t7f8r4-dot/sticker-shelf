@@ -1,0 +1,7 @@
+.git
+.gitignore
+data
+__pycache__
+*.pyc
+docs/promo.png
+部署记录.md

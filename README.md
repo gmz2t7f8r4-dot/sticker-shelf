@@ -123,6 +123,54 @@ GIF 只会被看到第一帧，动作在后面几帧才出现的，名字可能�
 
 ---
 
+## 六、放在自己的服务器上 · Self-hosting
+
+> 本分支在原作者 [Monagwd/sticker-shelf](https://github.com/Monagwd/sticker-shelf) 的基础上做了云端化改动：登录、只读 MCP、容器部署三部分由 DeepSeek Harness 的 DeepSeek 模型编写；原作者的代码和 PolyForm 非商业许可原样保留。
+
+加了三样，方便放到一台公网服务器上给自己用：
+
+1. **登录密码**：设了 `SHELF_PASSWORD_SHA256` 后，网页和上传/改名/删除接口都要先登录；登录状态保持 30 天，登录失败按 IP 限次。
+2. **只读 MCP**：`/mcp` 走 Streamable HTTP（JSON-RPC 2.0），要 `Authorization: Bearer <你的 token>`；工具 `list_stickers`、`get_sticker`。
+3. **数据目录可配置**：`STICKER_DATA_DIR` 指到持久卷，重新部署不丢表情包。
+
+**有意不加锁的地方**：`/stickers/img/<编号>` 不要求登录也不要求 token——聊天客户端显示图片时带不上凭据，加了锁图就成了灰块。编号是随机 10 位，别人猜不到；但拿到链接的人能看，自己权衡。
+
+### 环境变量
+
+| 变量 | 作用 |
+|---|---|
+| `SHELF_PASSWORD_SHA256` | 登录密码的 sha256（十六进制）。生成：`printf '%s' '你的密码' \| sha256sum` |
+| `SHELF_SESSION_SECRET` | 登录 cookie 的签名密钥，一串长随机字符 |
+| `SHELF_MCP_TOKEN` | `/mcp` 的 Bearer token |
+| `SHELF_PUBLIC_BASE` | 对外网址，例如 `https://你的域名`（MCP 返回的图片地址用它拼） |
+| `STICKER_DATA_DIR` | 数据目录，Docker 里用 `/data` |
+| `SHELF_PORT` | 监听端口，默认 `8767` |
+
+### Docker
+
+```bash
+docker build -t sticker-shelf .
+docker run -d --name sticker-shelf -p 8767:8767 \
+  -v sticker-shelf-data:/data \
+  --env-file .env \
+  sticker-shelf
+```
+
+`.env` 里放上面那些变量。容器以非 root 用户运行，入口脚本会先把 `/data` 的属主改好再降权。
+
+### 健康检查
+
+`GET /health` 返回 `{"ok": true}`。
+
+### MCP 客户端怎么连
+
+- 地址：`https://你的域名/mcp`
+- 传输：Streamable HTTP
+- 请求头：`Authorization: Bearer <你的 token>`
+- 工具：`list_stickers`（编号、名字、图片地址）、`get_sticker`（按编号取一张）
+
+---
+
 ## 许可 · License
 
 程序代码采用 **PolyForm Noncommercial License 1.0.0**（见 [LICENSE](LICENSE)）：可以用、可以改、可以分享，**不能商用**。

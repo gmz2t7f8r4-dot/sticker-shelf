@@ -51,10 +51,14 @@
   .bubble { background: var(--bg); border-radius: 14px; padding: 12px 14px; min-height: 46px; }
   .bubble img.sticker { display: block; max-width: 140px; max-height: 140px; margin: 6px 0; border-radius: 8px; }
   details summary { cursor: pointer; color: var(--muted); font-size: 13px; margin: 10px 0 6px; }
+  .topbar { display: flex; justify-content: flex-end; gap: 14px; font-size: 12px; margin-bottom: 6px; }
+  .topbar a { color: var(--muted); text-decoration: none; }
+  .topbar a:hover { color: var(--accent); }
 </style>
 </head>
 <body>
 <main>
+  <div class="topbar"><a href="/logout">退出登录</a></div>
   <h1>表情包小抽屉 · Sticker Shelf</h1>
   <p class="sub">存你自己的表情包，让小机看得懂、也会发。PNG / JPG / GIF / WebP，单张不超过 5 MB，GIF 会动。</p>
 
