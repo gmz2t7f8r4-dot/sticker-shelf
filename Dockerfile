@@ -9,6 +9,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 COPY . .
 
+# Coolify 的容器健康检查依赖镜像里有 curl；顺便装 CA 证书。
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends curl ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
 RUN useradd --user-group --create-home --uid 10001 shelf \
  && mkdir -p /data \
  && chown -R shelf:shelf /app /data
