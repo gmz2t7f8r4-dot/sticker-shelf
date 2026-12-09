@@ -2,3 +2,7 @@ data/
 __pycache__/
 .DS_Store
 部署记录.md
+# 本地凭证，绝不上传
+*访问信息*.txt
+*.key
+.env
